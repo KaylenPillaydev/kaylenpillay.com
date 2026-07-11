@@ -1,0 +1,140 @@
+main {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 3rem 1.5rem;
+	background-color: #f4f3ef;
+}
+
+.intro {
+	margin-bottom: 3rem;
+	text-align: center;
+}
+
+.intro h1 {
+	margin: 0;
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: 3.5rem;
+	font-weight: 500;
+	letter-spacing: 0.03em;
+}
+
+.intro p {
+	margin: 0.75rem 0 0;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 0.95rem;
+	letter-spacing: 0.1em;
+	color: #565656;
+}
+
+.choice-area {
+	display: flex;
+	justify-content: center;
+	gap: 3rem;
+	width: 100%;
+	max-width: 900px;
+}
+
+.choice-author,
+.choice-dev {
+	width: 100%;
+	max-width: 380px;
+	min-height: 250px;
+	border: 1px solid;
+	transition:
+		transform 250ms ease,
+		box-shadow 250ms ease,
+		background-color 250ms ease;
+}
+
+.choice-author {
+	background-color: #f5f0e7;
+	border: 6px double #6b5844;
+    border-color: #88745c;
+}
+
+.choice-dev {
+	background-color: #eef1f2;
+    border: 3px solid #46545d;
+	border-color: #596870;
+}
+
+.choice-author a,
+.choice-dev a {
+	width: 100%;
+	min-height: 250px;
+	display: flex;
+    flex-direction: column;
+	align-items: flex-start;
+	justify-content: center;
+	gap: 2rem;
+	padding: 2.5rem;
+	text-decoration: none;
+}
+
+.choice-author h2,
+.choice-dev h2 {
+	margin:  0 0 1rem 0;
+	font-size: 2.5rem;
+	font-weight: 600;
+}
+
+.choice-author ul,
+.choice-dev ul {
+	margin: 0;
+	padding-left: 1.25rem;
+	font-size: 1.25rem;
+	line-height: 1.5;
+}
+
+.choice-author a {
+	font-family: "Cormorant Garamond", serif;
+	color: #574735;
+}
+
+.choice-dev a {
+	font-family: "IBM Plex Sans", sans-serif;
+	color: #334148;
+	letter-spacing: 0.04em;
+}
+
+.choice-author:hover,
+.choice-dev:hover {
+	transform: translateY(-6px);
+	box-shadow: 0 12px 28px rgb(0 0 0 / 12%);
+}
+
+.choice-author:focus-within,
+.choice-dev:focus-within {
+	outline: 3px solid #222;
+	outline-offset: 4px;
+}
+
+@media (max-width: 750px) {
+	main {
+		justify-content: flex-start;
+		padding-top: 4rem;
+	}
+
+	.intro h1 {
+		font-size: 2.6rem;
+	}
+
+	.choice-area {
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.choice-author,
+	.choice-dev {
+		max-width: 420px;
+		min-height: 200px;
+	}
+
+	.choice-author a,
+	.choice-dev a {
+		min-height: 200px;
+	}
+}
