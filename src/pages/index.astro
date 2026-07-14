@@ -19,6 +19,12 @@ import "../styles/home.css";
 			</div>
 			<div class="choice-area">
 				<div class="choice-author">
+					<span 
+					class="creature-node panel-left"
+					data-node="author_left"></span>
+					<span 
+					class="creature-node panel-right"
+					data-node="author_right"></span>
 					<a href="/author">
 						<h2>Author</h2>
         				<ul>
@@ -29,6 +35,12 @@ import "../styles/home.css";
 					</a>
 				</div>
 				<div class="choice-dev">
+					<span 
+					class="creature-node panel-left"
+					data-node="dev_left"></span>
+					<span 
+					class="creature-node panel-right"
+					data-node="dev_right"></span>
 					<a href="/dev">
 						<h2>Developer</h2>
         				<ul>
@@ -39,6 +51,16 @@ import "../styles/home.css";
 					</a>
 				</div>
 			</div>	
-		</main>	
+		</main>
+		<div class="creature-engine">
+			<div class="creature" aria-hidden="true">
+			</div>
+			<span class="creature-node floor-left" data-node="floor_left"></span>
+			<span class="creature-node floor-author" data-node="floor_author"></span>
+			<span class="creature-node floor-middle" data-node="floor_middle"></span>
+			<span class="creature-node floor-dev" data-node="floor_dev"></span>
+			<span class="creature-node floor-right" data-node="floor_right"></span>
+		</div>
+		<script src="../scripts/creature/home-creature.js"></script>
 	</body>
 </html>

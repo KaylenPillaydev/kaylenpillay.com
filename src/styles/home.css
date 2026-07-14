@@ -102,7 +102,6 @@ main {
 
 .choice-author:hover,
 .choice-dev:hover {
-	transform: translateY(-6px);
 	box-shadow: 0 12px 28px rgb(0 0 0 / 12%);
 }
 
@@ -110,6 +109,105 @@ main {
 .choice-dev:focus-within {
 	outline: 3px solid #222;
 	outline-offset: 4px;
+}
+
+.choice-author,
+.choice-dev {
+	position: relative;
+}
+
+.creature-engine {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+
+.creature {
+	position: absolute;
+	left: 0;
+	top: 0;
+
+	width: 32px;
+	height: 32px;
+
+	background-repeat: no-repeat;
+	background-position: 0px -0px;
+
+	image-rendering:pixelated;
+	z-index: 10;
+}
+
+.creature.walking {
+	background-image: url("/creatures/cat-walk.png");
+	animation: creature-walk 800ms steps(8) infinite;
+}
+
+@keyframes creature-walk {
+	from {
+		background-position-x: 0;
+	}
+
+	to {
+		background-position-x: -256px;
+	}
+}
+
+.creature-node {
+    position: absolute;
+
+    width: 8px;
+    height: 8px;
+
+    background: red;
+    border-radius: 50%;
+}
+
+.floor-left {
+	left: 0;
+	bottom: 0;
+}
+
+.floor-author {
+	left: 28%;
+	bottom: 0;
+}
+
+.floor-middle {
+	left: 50%;
+	bottom: 0;
+}
+
+.floor-dev {
+	left: 71%;
+	bottom: 0;
+}
+
+.floor-right {
+	left: 99.5%;
+	bottom: 0;
+}
+
+.choice-author .panel-left {
+	left: -6px;
+	top: -6px;
+}
+
+.choice-author .panel-right {
+	right: -6px;
+	top: -6px;
+}
+
+.choice-dev .panel-left {
+	left: -4px;
+	top: -4px;
+}
+
+.choice-dev .panel-right {
+	right: -4px;
+	top: -4px;
 }
 
 @media (max-width: 750px) {
