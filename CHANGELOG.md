@@ -15,8 +15,14 @@ CHANGELOG.md        ← Version history
 - wrote homepage in index.astro
 - wrote homepage in home.css
 
-## [0.0.1] - 2026-07-14
+## [0.0.3] - 2026-07-14
 
 ### Added
 - added in initial walk cycle for creature in creature.js, home-creature.js, Node.js
 
+## [0.0.4] - 2026-07-15
+
+### Added
+- added graph.js, describing the different paths the creature could take at each node
+- implemented idle actions
+- implemented click action during idle

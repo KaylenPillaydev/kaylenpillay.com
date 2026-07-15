@@ -155,58 +155,141 @@ main {
 	}
 }
 
+.creature.vertical-jump {
+	background-image: url("/creatures/cat-vjump.png");
+}
+
+.creature.horizontal-jump {
+	background-image: url("/creatures/cat-vjump.png");
+	animation: creature-horizontal-jump 1s steps(5) 1;
+}
+
+@keyframes creature-horizontal-jump {
+	from {
+		background-position-x: 0;
+	}
+
+	to {
+		background-position-x: -160px;
+	}
+}
+
 .creature-node {
     position: absolute;
 
-    width: 8px;
-    height: 8px;
+    width: 0px;
+    height: 0px;
 
     background: red;
     border-radius: 50%;
 }
 
+.creature {
+	pointer-events: auto;
+}
+
+.creature.idle {
+	background-image: url("/creatures/cat-idle.png");
+	animation: creature-idle 1000ms steps(8) infinite;
+}
+
+@keyframes creature-idle {
+	from {
+		background-position-x: 0;
+	}
+
+	to {
+		background-position-x: -256px;
+	}
+}
+
+.creature.sit {
+	background-image: url("/creatures/cat-sit.png");
+	animation: creature-sit 1200ms steps(8) 1;
+}
+
+@keyframes creature-sit {
+	from {
+		background-position-x: 0;
+	}
+
+	to {
+		background-position-x: -256px;
+	}
+}
+
+.creature.sleep {
+	background-image: url("/creatures/cat-sleep.png");
+	animation: creature-sleep 1800ms steps(10) 1;
+}
+
+@keyframes creature-sleep {
+	from {
+		background-position-x: 0;
+	}
+
+	to {
+		background-position-x: -320px;
+	}
+}
+
+.creature.anger {
+	background-image: url("/creatures/cat-anger.png");
+	animation: creature-anger 1600ms steps(8) 1;
+}
+
+@keyframes creature-anger {
+	from {
+		background-position-x: 0;
+	}
+
+	to {
+		background-position-x: -256px;
+	}
+}
+
 .floor-left {
-	left: 0;
-	bottom: 0;
+	left: 10%;
+	bottom: -0.15%;
 }
 
 .floor-author {
-	left: 28%;
-	bottom: 0;
+	left: 25%;
+	bottom: -0.15%;
 }
 
 .floor-middle {
 	left: 50%;
-	bottom: 0;
+	bottom: -0.15%;
 }
 
 .floor-dev {
-	left: 71%;
-	bottom: 0;
+	left: 75%;
+	bottom: -0.15%;
 }
 
 .floor-right {
-	left: 99.5%;
-	bottom: 0;
+	left: 90%;
+	bottom: -0.15%;
 }
 
 .choice-author .panel-left {
-	left: -6px;
+	left: 0px;
 	top: -6px;
 }
 
 .choice-author .panel-right {
-	right: -6px;
+	right: 0px;
 	top: -6px;
 }
 
 .choice-dev .panel-left {
-	left: -4px;
+	left: 0px;
 	top: -4px;
 }
 
 .choice-dev .panel-right {
-	right: -4px;
+	right: 0px;
 	top: -4px;
 }
 
