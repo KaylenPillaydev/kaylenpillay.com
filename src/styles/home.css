@@ -233,21 +233,6 @@ main {
 	}
 }
 
-.creature.anger {
-	background-image: url("/creatures/cat-anger.png");
-	animation: creature-anger 1600ms steps(8) 1;
-}
-
-@keyframes creature-anger {
-	from {
-		background-position-x: 0;
-	}
-
-	to {
-		background-position-x: -256px;
-	}
-}
-
 .floor-left {
 	left: 10%;
 	bottom: -0.15%;

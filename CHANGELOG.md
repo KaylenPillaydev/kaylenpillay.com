@@ -26,3 +26,8 @@ CHANGELOG.md        ← Version history
 - added graph.js, describing the different paths the creature could take at each node
 - implemented idle actions
 - implemented click action during idle
+
+## [0.0.5] - 2026-07-16
+
+### Added
+- removed click animation

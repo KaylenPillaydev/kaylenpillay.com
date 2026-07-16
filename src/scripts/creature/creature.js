@@ -130,47 +130,6 @@ export class creature {
 	);
 }
 
-	onClick() {
-
-	if (
-		this.state !== "idle" &&
-		this.state !== "sit" &&
-		this.state !== "sleep"
-	) {
-		return;
-	}
-
-	this.savedIdleState = this.state;
-
-	this.element.classList.remove(
-		"idle",
-		"sit",
-		"sleep"
-	);
-
-	this.element.classList.add("anger");
-
-	this.element.style.animationDuration = "800ms";
-
-	const finishAnger = () => {
-
-		this.element.classList.remove("anger");
-
-		this.element.classList.add(
-			this.savedIdleState
-		);
-
-		this.savedIdleState = null;
-
-	};
-
-	this.element.addEventListener(
-		"animationend",
-		finishAnger,
-		{ once: true }
-	);
-}
-
 	update() {
 		if (!this.currentRoute) {
 			return;
