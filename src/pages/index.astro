@@ -1,66 +1,54 @@
 ---
-import "../styles/global.css";
+import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/home.css";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-    	<meta name="viewport" content="width=device-width" />
-    	<title>
-			Kaylen Pillay
-		</title>
-	</head>
-	<body>
-		<main>
-			<div class="intro">
-				<h1>Kaylen Pillay</h1>
-				<p>Writer • Researcher • Software Engineer</p>
-			</div>
-			<div class="choice-area">
-				<div class="choice-author">
-					<span 
-					class="creature-node panel-left"
-					data-node="author_left"></span>
-					<span 
-					class="creature-node panel-right"
-					data-node="author_right"></span>
-					<a href="/author">
-						<h2>Author</h2>
-        				<ul>
-							<li>Flash Fiction</li>
-            				<li>Poetry</li>
-            				<li>Novels</li>
-        				</ul>
-					</a>
-				</div>
-				<div class="choice-dev">
-					<span 
-					class="creature-node panel-left"
-					data-node="dev_left"></span>
-					<span 
-					class="creature-node panel-right"
-					data-node="dev_right"></span>
-					<a href="/dev">
-						<h2>Developer</h2>
-        				<ul>
-							<li>Software</li>
-            				<li>Technical Articles</li>
-							<li>Research Papers</li>
-						</ul>
-					</a>
-				</div>
-			</div>	
-		</main>
-		<div class="creature-engine">
-			<div class="creature" aria-hidden="true">
-			</div>
-			<span class="creature-node floor-left" data-node="floor_left"></span>
-			<span class="creature-node floor-author" data-node="floor_author"></span>
-			<span class="creature-node floor-middle" data-node="floor_middle"></span>
-			<span class="creature-node floor-dev" data-node="floor_dev"></span>
-			<span class="creature-node floor-right" data-node="floor_right"></span>
-		</div>
-		<script src="../scripts/creature/home-creature.js"></script>
-	</body>
-</html>
+<BaseLayout title="Kaylen Pillay">
+	<main>
+		<header class="intro">
+			<h1>Kaylen Pillay</h1>
+			<p>Writer • Researcher • Software Engineer</p>
+		</header>
+
+		<nav class="choice-area" aria-label="Portfolio sections">
+			<article class="choice-card choice-card--author">
+				<span class="creature-node panel-left" data-node="author_left"></span>
+				<span class="creature-node panel-right" data-node="author_right"></span>
+				<a href="/author">
+					<h2>Author</h2>
+					<ul>
+						<li>Flash Fiction</li>
+						<li>Poetry</li>
+						<li>Novels</li>
+					</ul>
+				</a>
+			</article>
+
+			<article class="choice-card choice-card--developer">
+				<span class="creature-node panel-left" data-node="dev_left"></span>
+				<span class="creature-node panel-right" data-node="dev_right"></span>
+				<a href="/dev">
+					<h2>Developer</h2>
+					<ul>
+						<li>Software</li>
+						<li>Technical Articles</li>
+						<li>Research Papers</li>
+					</ul>
+				</a>
+			</article>
+		</nav>
+	</main>
+
+	<div class="creature-engine" aria-hidden="true">
+		<div class="creature"></div>
+		<span class="creature-node floor-left" data-node="floor_left"></span>
+		<span class="creature-node floor-author" data-node="floor_author"></span>
+		<span class="creature-node floor-middle" data-node="floor_middle"></span>
+		<span class="creature-node floor-dev" data-node="floor_dev"></span>
+		<span class="creature-node floor-right" data-node="floor_right"></span>
+	</div>
+
+	<script>
+		import "../scripts/creature/home-creature.js";
+	</script>
+</BaseLayout>

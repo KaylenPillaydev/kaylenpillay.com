@@ -37,8 +37,8 @@ main {
 	max-width: 900px;
 }
 
-.choice-author,
-.choice-dev {
+.choice-card {
+	position: relative;
 	width: 100%;
 	max-width: 380px;
 	min-height: 250px;
@@ -49,24 +49,23 @@ main {
 		background-color 250ms ease;
 }
 
-.choice-author {
+.choice-card--author {
 	background-color: #f5f0e7;
 	border: 6px double #6b5844;
-    border-color: #88745c;
+	border-color: #88745c;
 }
 
-.choice-dev {
+.choice-card--developer {
 	background-color: #eef1f2;
-    border: 3px solid #46545d;
+	border: 3px solid #46545d;
 	border-color: #596870;
 }
 
-.choice-author a,
-.choice-dev a {
+.choice-card a {
 	width: 100%;
 	min-height: 250px;
 	display: flex;
-    flex-direction: column;
+	flex-direction: column;
 	align-items: flex-start;
 	justify-content: center;
 	gap: 2rem;
@@ -74,46 +73,37 @@ main {
 	text-decoration: none;
 }
 
-.choice-author h2,
-.choice-dev h2 {
-	margin:  0 0 1rem 0;
+.choice-card h2 {
+	margin: 0 0 1rem;
 	font-size: 2.5rem;
 	font-weight: 600;
 }
 
-.choice-author ul,
-.choice-dev ul {
+.choice-card ul {
 	margin: 0;
 	padding-left: 1.25rem;
 	font-size: 1.25rem;
 	line-height: 1.5;
 }
 
-.choice-author a {
+.choice-card--author a {
 	font-family: "Cormorant Garamond", serif;
 	color: #574735;
 }
 
-.choice-dev a {
+.choice-card--developer a {
 	font-family: "IBM Plex Sans", sans-serif;
 	color: #334148;
 	letter-spacing: 0.04em;
 }
 
-.choice-author:hover,
-.choice-dev:hover {
+.choice-card:hover {
 	box-shadow: 0 12px 28px rgb(0 0 0 / 12%);
 }
 
-.choice-author:focus-within,
-.choice-dev:focus-within {
+.choice-card:focus-within {
 	outline: 3px solid #222;
 	outline-offset: 4px;
-}
-
-.choice-author,
-.choice-dev {
-	position: relative;
 }
 
 .creature-engine {
@@ -134,9 +124,9 @@ main {
 	height: 32px;
 
 	background-repeat: no-repeat;
-	background-position: 0px -0px;
+	background-position: 0 0;
 
-	image-rendering:pixelated;
+	image-rendering: pixelated;
 	z-index: 10;
 }
 
@@ -175,17 +165,12 @@ main {
 }
 
 .creature-node {
-    position: absolute;
+	position: absolute;
 
-    width: 0px;
-    height: 0px;
+	width: 0;
+	height: 0;
 
-    background: red;
-    border-radius: 50%;
-}
-
-.creature {
-	pointer-events: auto;
+	border-radius: 50%;
 }
 
 .creature.idle {
@@ -220,7 +205,11 @@ main {
 
 .creature.sleep {
 	background-image: url("/creatures/cat-sleep.png");
-	animation: creature-sleep 1800ms steps(10) 1;
+	/*
+	 * The sheet's first seven frames form the lie-down sequence. Its final
+	 * three frames stand the cat back up and are intentionally omitted.
+	 */
+	animation: creature-sleep 1260ms steps(7) 1;
 }
 
 @keyframes creature-sleep {
@@ -229,7 +218,7 @@ main {
 	}
 
 	to {
-		background-position-x: -320px;
+		background-position-x: -224px;
 	}
 }
 
@@ -258,23 +247,23 @@ main {
 	bottom: -0.15%;
 }
 
-.choice-author .panel-left {
-	left: 0px;
+.choice-card--author .panel-left {
+	left: 0;
 	top: -6px;
 }
 
-.choice-author .panel-right {
-	right: 0px;
+.choice-card--author .panel-right {
+	right: 0;
 	top: -6px;
 }
 
-.choice-dev .panel-left {
-	left: 0px;
+.choice-card--developer .panel-left {
+	left: 0;
 	top: -4px;
 }
 
-.choice-dev .panel-right {
-	right: 0px;
+.choice-card--developer .panel-right {
+	right: 0;
 	top: -4px;
 }
 
@@ -293,14 +282,12 @@ main {
 		align-items: center;
 	}
 
-	.choice-author,
-	.choice-dev {
+	.choice-card {
 		max-width: 420px;
 		min-height: 200px;
 	}
 
-	.choice-author a,
-	.choice-dev a {
+	.choice-card a {
 		min-height: 200px;
 	}
 }

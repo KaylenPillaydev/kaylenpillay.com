@@ -1,22 +1,25 @@
-import { creature } from "../creature/creature.js";
-import { Node } from "../creature/Node.js";
+import { Creature } from "./creature.js";
+import { NavigationNode } from "./navigation-node.js";
 import { createHomeGraph } from "./graph.js";
 
 const element = document.querySelector(".creature");
 const engine = document.querySelector(".creature-engine");
+const nodeMarkers = new Map(
+	Array.from(document.querySelectorAll("[data-node]")).map((marker) => [
+		marker.dataset.node,
+		marker,
+	]),
+);
 
 function createNode(id) {
-	const marker = document.querySelector(
-		`[data-node="${id}"]`
-	);
-
+	const marker = nodeMarkers.get(id);
 	const markerRect = marker.getBoundingClientRect();
 	const engineRect = engine.getBoundingClientRect();
 
-	return new Node(
+	return new NavigationNode(
 		id,
-		markerRect.left - engineRect.left,
-		markerRect.top - engineRect.top
+		markerRect.left - engineRect.left + markerRect.width / 2,
+		markerRect.top - engineRect.top + markerRect.height / 2,
 	);
 }
 
@@ -35,32 +38,15 @@ const nodes = {
 const graph = createHomeGraph(nodes);
 
 function updateNode(node) {
-	const marker = document.querySelector(
-		`[data-node="${node.id}"]`
-	);
-
+	const marker = nodeMarkers.get(node.id);
 	const markerRect = marker.getBoundingClientRect();
 	const engineRect = engine.getBoundingClientRect();
 
-	node.x =
-		markerRect.left -
-		engineRect.left +
-		markerRect.width / 2;
+	node.x = markerRect.left - engineRect.left + markerRect.width / 2;
+	node.y = markerRect.top - engineRect.top + markerRect.height / 2;
+}
 
-	node.y =
-		markerRect.top -
-		engineRect.top +
-		markerRect.height / 2;
-	}
-
-const cat = new creature(
-	nodes.dev_left,
-	element
-	);
-
-element.addEventListener("click", () => {
-	cat.onClick();
-});	
+const cat = new Creature(nodes.dev_left, element);
 
 // Update all node positions once
 Object.values(nodes).forEach(updateNode);
@@ -72,52 +58,23 @@ cat.setPosition(
 );
 
 // Start the first route
-{
-	const availableRoutes =
-		graph[cat.currentNode.id];
-
-	const randomIndex = Math.floor(
-		Math.random() * availableRoutes.length
-	);
-
-	const route =
-		availableRoutes[randomIndex];
-
-	cat.followRoute(route);
+function chooseRoute(routes) {
+	return routes[Math.floor(Math.random() * routes.length)];
 }
 
-function gameLoop() {
+cat.followRoute(chooseRoute(graph[cat.currentNode.id]));
+
+function gameLoop(timestamp) {
 	cat.update();
 
-	if (
-	!cat.currentRoute &&
-	performance.now() >= cat.idleUntil
-) {
-	if (cat.idleState) {
-		cat.element.classList.remove(cat.idleState);
-		cat.idleState = null;
-	}
+	if (!cat.currentRoute && timestamp >= cat.idleUntil) {
+		const allRoutes = graph[cat.currentNode.id];
+		const forwardRoutes = allRoutes.filter(
+			(route) => route.to !== cat.previousNode,
+		);
+		const availableRoutes = forwardRoutes.length > 0 ? forwardRoutes : allRoutes;
 
-	const allRoutes =
-		graph[cat.currentNode.id];
-
-	const newRoutes = allRoutes.filter(
-		route => route.to !== cat.previousNode
-	);
-
-	const availableRoutes =
-		newRoutes.length > 0
-			? newRoutes
-			: allRoutes;
-
-	const randomIndex = Math.floor(
-		Math.random() * availableRoutes.length
-	);
-
-	const route =
-		availableRoutes[randomIndex];
-
-	cat.followRoute(route);
+		cat.followRoute(chooseRoute(availableRoutes));
 	}
 
 	requestAnimationFrame(gameLoop);
@@ -126,15 +83,23 @@ function gameLoop() {
 gameLoop();
 
 function updateCreatureLayout() {
+	const wasMoving = Boolean(cat.currentRoute);
+	const progress = cat.progress;
+
 	Object.values(nodes).forEach(updateNode);
 
-	cat.setPosition(
-		cat.currentNode.x,
-		cat.currentNode.y
-	);
+	if (wasMoving) {
+		cat.startPosition = { x: cat.currentNode.x, y: cat.currentNode.y };
+		cat.position = {
+			x: cat.lerp(cat.startPosition.x, cat.destination.x, progress),
+			y: cat.lerp(cat.startPosition.y, cat.destination.y, progress),
+		};
+		cat.routeStartTime = performance.now() - progress * cat.routeDuration;
+	} else {
+		cat.position = { x: cat.currentNode.x, y: cat.currentNode.y };
+	}
+
+	cat.setPosition(cat.position.x, cat.position.y);
 }
 
-window.addEventListener(
-	"resize",
-	updateCreatureLayout
-);
+window.addEventListener("resize", updateCreatureLayout);

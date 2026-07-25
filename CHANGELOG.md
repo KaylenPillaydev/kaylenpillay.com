@@ -31,3 +31,8 @@ CHANGELOG.md        ← Version history
 
 ### Added
 - removed click animation
+
+## [0.0.6] - 2026-07-25
+
+### Fixed
+- sprites fixed
