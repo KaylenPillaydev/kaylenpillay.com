@@ -1,0 +1,219 @@
+.section-page {
+	--page-background: #f5f0e7;
+	--page-border: #88745c;
+	--page-text: #574735;
+	--page-muted: #796a58;
+	--page-surface: rgb(255 255 255 / 20%);
+
+	min-height: 100vh;
+	padding: 1.25rem;
+	color: var(--page-text);
+	background: var(--page-background);
+}
+
+.section-page--author {
+	font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+.section-page--developer {
+	--page-background: #eef1f2;
+	--page-border: #596870;
+	--page-text: #334148;
+	--page-muted: #65747c;
+	--page-surface: rgb(255 255 255 / 28%);
+
+	font-family: "IBM Plex Sans", Arial, Helvetica, sans-serif;
+	letter-spacing: 0.025em;
+}
+
+.section-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 1rem 1.25rem;
+	border: 1px solid var(--page-border);
+}
+
+.section-page--author .section-header {
+	border: 6px double var(--page-border);
+}
+
+.section-switch,
+.home-link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+}
+
+.section-switch {
+	gap: 0.65rem;
+	padding: 0.7rem 1rem;
+	border: 1px solid;
+	transition:
+		transform 180ms ease,
+		box-shadow 180ms ease;
+}
+
+.section-switch:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 6px 16px rgb(0 0 0 / 12%);
+}
+
+.section-switch:focus-visible,
+.home-link:focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: 4px;
+}
+
+.section-switch--author {
+	font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+	font-size: 1.1rem;
+	font-weight: 600;
+	color: #574735;
+	background: #f5f0e7;
+	border: 4px double #88745c;
+}
+
+.section-switch--developer {
+	font-family: "IBM Plex Sans", Arial, Helvetica, sans-serif;
+	font-size: 0.9rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	color: #334148;
+	background: #eef1f2;
+	border-color: #596870;
+}
+
+.home-link {
+	font-size: 0.9rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.section-content {
+	display: grid;
+	grid-template-columns: minmax(15rem, 0.75fr) minmax(0, 1.5fr);
+	gap: clamp(3rem, 8vw, 8rem);
+	width: min(74rem, 100%);
+	margin: 0 auto;
+	padding: clamp(5rem, 12vh, 9rem) clamp(1rem, 4vw, 4rem);
+}
+
+.section-intro {
+	align-self: start;
+	position: sticky;
+	top: 3rem;
+}
+
+.section-kicker {
+	margin: 0 0 1.25rem;
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+}
+
+.section-intro h1 {
+	margin: 0;
+	font-size: clamp(4rem, 9vw, 8rem);
+	font-weight: 500;
+	letter-spacing: -0.035em;
+	line-height: 0.85;
+}
+
+.section-page--developer .section-intro h1 {
+	font-size: clamp(3.5rem, 5.25vw, 4.75rem);
+}
+
+.section-intro > p:last-child {
+	max-width: 24rem;
+	margin: 2rem 0 0;
+	font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+	line-height: 1.6;
+	color: var(--page-muted);
+}
+
+.section-grid {
+	display: grid;
+	border-top: 1px solid var(--page-border);
+}
+
+.section-page--author .section-grid {
+	border-top: 4px double var(--page-border);
+}
+
+.section-card {
+	display: grid;
+	grid-template-columns: 3rem minmax(0, 1fr);
+	padding: 2.25rem 0;
+	border-bottom: 1px solid var(--page-border);
+}
+
+.section-page--author .section-card {
+	border-bottom: 4px double var(--page-border);
+}
+
+.section-number {
+	grid-row: 1 / span 2;
+	margin: 0;
+	padding-top: 0.5rem;
+	font-size: 0.75rem;
+	color: var(--page-muted);
+}
+
+.section-card h2 {
+	margin: 0;
+	font-size: clamp(2rem, 4vw, 3.5rem);
+	font-weight: 500;
+	line-height: 1.1;
+}
+
+.section-card > p:last-child {
+	max-width: 34rem;
+	margin: 1rem 0 0;
+	font-size: 1rem;
+	line-height: 1.65;
+	color: var(--page-muted);
+}
+
+@media (max-width: 760px) {
+	.section-page {
+		padding: 0.75rem;
+	}
+
+	.section-header {
+		align-items: stretch;
+		flex-direction: column;
+	}
+
+	.section-switch,
+	.home-link {
+		justify-content: center;
+	}
+
+	.home-link {
+		order: -1;
+	}
+
+	.section-content {
+		grid-template-columns: 1fr;
+		gap: 4rem;
+		padding-top: 4rem;
+	}
+
+	.section-intro {
+		position: static;
+	}
+
+	.section-intro h1 {
+		font-size: clamp(4rem, 22vw, 7rem);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.section-switch {
+		transition: none;
+	}
+}

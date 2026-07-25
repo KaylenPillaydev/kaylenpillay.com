@@ -2,6 +2,13 @@ import { Creature } from "./creature.js";
 import { NavigationNode } from "./navigation-node.js";
 import { createHomeGraph } from "./graph.js";
 
+const DESKTOP_ENVIRONMENT = window.matchMedia(
+	"(min-width: 1024px) and (hover: hover) and (pointer: fine)",
+);
+const INITIAL_DEVICE_PIXEL_RATIO = window.devicePixelRatio;
+const ZOOM_TOLERANCE = 0.01;
+const WINDOW_SCALE_TOLERANCE = 0.05;
+
 const element = document.querySelector(".creature");
 const engine = document.querySelector(".creature-engine");
 const nodeMarkers = new Map(
@@ -47,6 +54,8 @@ function updateNode(node) {
 }
 
 const cat = new Creature(nodes.dev_left, element);
+let animationFrameId = null;
+let isRunning = false;
 
 // Update all node positions once
 Object.values(nodes).forEach(updateNode);
@@ -65,6 +74,10 @@ function chooseRoute(routes) {
 cat.followRoute(chooseRoute(graph[cat.currentNode.id]));
 
 function gameLoop(timestamp) {
+	if (!isRunning) {
+		return;
+	}
+
 	cat.update();
 
 	if (!cat.currentRoute && timestamp >= cat.idleUntil) {
@@ -77,10 +90,8 @@ function gameLoop(timestamp) {
 		cat.followRoute(chooseRoute(availableRoutes));
 	}
 
-	requestAnimationFrame(gameLoop);
+	animationFrameId = requestAnimationFrame(gameLoop);
 }
-
-gameLoop();
 
 function updateCreatureLayout() {
 	const wasMoving = Boolean(cat.currentRoute);
@@ -102,4 +113,59 @@ function updateCreatureLayout() {
 	cat.setPosition(cat.position.x, cat.position.y);
 }
 
-window.addEventListener("resize", updateCreatureLayout);
+function isAtInitialZoom() {
+	const browserZoomIsUnchanged =
+		Math.abs(window.devicePixelRatio - INITIAL_DEVICE_PIXEL_RATIO) <
+		ZOOM_TOLERANCE;
+	const windowScale = window.outerWidth / window.innerWidth;
+	const browserZoomLooksReset =
+		Number.isFinite(windowScale) &&
+		Math.abs(windowScale - 1) < WINDOW_SCALE_TOLERANCE;
+	const pageZoomIsReset =
+		!window.visualViewport ||
+		Math.abs(window.visualViewport.scale - 1) < ZOOM_TOLERANCE;
+
+	return browserZoomIsUnchanged && browserZoomLooksReset && pageZoomIsReset;
+}
+
+function startCreature() {
+	if (isRunning) {
+		updateCreatureLayout();
+		return;
+	}
+
+	updateCreatureLayout();
+
+	if (cat.currentRoute) {
+		cat.routeStartTime =
+			performance.now() - cat.progress * cat.routeDuration;
+	}
+
+	engine.dataset.enabled = "true";
+	isRunning = true;
+	animationFrameId = requestAnimationFrame(gameLoop);
+}
+
+function stopCreature() {
+	engine.dataset.enabled = "false";
+	isRunning = false;
+
+	if (animationFrameId !== null) {
+		cancelAnimationFrame(animationFrameId);
+		animationFrameId = null;
+	}
+}
+
+function syncCreatureAvailability() {
+	if (DESKTOP_ENVIRONMENT.matches && isAtInitialZoom()) {
+		startCreature();
+	} else {
+		stopCreature();
+	}
+}
+
+window.addEventListener("resize", syncCreatureAvailability);
+window.visualViewport?.addEventListener("resize", syncCreatureAvailability);
+DESKTOP_ENVIRONMENT.addEventListener("change", syncCreatureAvailability);
+
+syncCreatureAvailability();

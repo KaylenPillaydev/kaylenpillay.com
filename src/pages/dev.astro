@@ -1,0 +1,28 @@
+---
+import SectionLayout from "../layouts/SectionLayout.astro";
+
+const sections = [
+	{
+		title: "Software",
+		description: "Applications, tools, experiments, and open-source projects.",
+	},
+	{
+		title: "Technical Articles",
+		description: "Practical writing about software engineering and technology.",
+	},
+	{
+		title: "Research Papers",
+		description: "Formal research, technical investigations, and published findings.",
+	},
+];
+---
+
+<SectionLayout
+	title="Developer"
+	subtitle="Software, technical writing, and research."
+	theme="developer"
+	sections={sections}
+	switchHref="/author"
+	switchLabel="Switch to Author"
+	switchTheme="author"
+/>

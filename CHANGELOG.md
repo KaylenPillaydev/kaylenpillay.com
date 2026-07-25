@@ -36,3 +36,12 @@ CHANGELOG.md        ← Version history
 
 ### Fixed
 - sprites fixed
+
+## [0.0.7] - 2026-07-25
+
+### Added
+- Added themed Author and Developer pages.
+- Added navigation between the homepage and both section pages.
+
+### Fixed
+- Limited the creature to supported desktop layouts at 100% zoom.

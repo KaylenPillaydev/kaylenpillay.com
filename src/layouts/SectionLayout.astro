@@ -1,0 +1,67 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import "../styles/section-page.css";
+
+interface Section {
+	title: string;
+	description: string;
+}
+
+interface Props {
+	title: string;
+	subtitle: string;
+	theme: "author" | "developer";
+	sections: Section[];
+	switchHref: string;
+	switchLabel: string;
+	switchTheme: "author" | "developer";
+}
+
+const {
+	title,
+	subtitle,
+	theme,
+	sections,
+	switchHref,
+	switchLabel,
+	switchTheme,
+} = Astro.props;
+---
+
+<BaseLayout title={`${title} | Kaylen Pillay`}>
+	<main class:list={["section-page", `section-page--${theme}`]}>
+		<header class="section-header">
+			<a
+				class:list={["section-switch", `section-switch--${switchTheme}`]}
+				href={switchHref}
+			>
+				<span aria-hidden="true">←</span>
+				{switchLabel}
+			</a>
+
+			<a class="home-link" href="/">Kaylen Pillay</a>
+		</header>
+
+		<div class="section-content">
+			<div class="section-intro">
+				<p class="section-kicker">Kaylen Pillay</p>
+				<h1>{title}</h1>
+				<p>{subtitle}</p>
+			</div>
+
+			<div class="section-grid">
+				{
+					sections.map((section, index) => (
+						<article class="section-card">
+							<p class="section-number" aria-hidden="true">
+								{String(index + 1).padStart(2, "0")}
+							</p>
+							<h2>{section.title}</h2>
+							<p>{section.description}</p>
+						</article>
+					))
+				}
+			</div>
+		</div>
+	</main>
+</BaseLayout>

@@ -1,0 +1,28 @@
+---
+import SectionLayout from "../layouts/SectionLayout.astro";
+
+const sections = [
+	{
+		title: "Flash Fiction",
+		description: "Brief stories, experiments, and small windows into other worlds.",
+	},
+	{
+		title: "Poetry",
+		description: "Poems exploring memory, place, identity, and the everyday.",
+	},
+	{
+		title: "Novels",
+		description: "Long-form fiction, works in progress, and notes from the journey.",
+	},
+];
+---
+
+<SectionLayout
+	title="Author"
+	subtitle="Stories, poems, and longer works."
+	theme="author"
+	sections={sections}
+	switchHref="/dev"
+	switchLabel="Switch to Developer"
+	switchTheme="developer"
+/>
