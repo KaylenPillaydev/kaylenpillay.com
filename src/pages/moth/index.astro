@@ -4,25 +4,25 @@ import MothMark from "../../components/MothMark.astro";
 import { posts, topics, topicSlug, displayDate, readTime } from "../../data/moth-posts";
 const featured = posts[0];
 ---
-<MothLayout title="Moth’s Blog | Kaylen Pillay" description="A journal about useful things, unfinished things, and what we notice along the way. Written by Moth.">
+<MothLayout title="Moth’s Blog | Kaylen Pillay" description="Traditional recipes and the stories behind them. Explore food and drinks from around the world, one place at a time.">
 	<section class="moth-intro" aria-labelledby="masthead">
-		<p class="moth-eyebrow">An independent corner of KaylenPillay.com</p>
+		<p class="moth-eyebrow">Food and drink around the world</p>
 		<h1 id="masthead">Moth’s Blog<span>.</span></h1>
-		<p>Essays on making things, small tools, and the details worth stopping for.</p>
+		<p>Traditional recipes and the stories behind them, one place at a time.</p>
 	</section>
-	<article class="moth-feature" aria-label="Featured essay">
+	<article class="moth-feature" aria-label="Featured recipe">
 		<div class="moth-feature-body">
-			<p class="moth-eyebrow">Featured essay</p>
+			<p class="moth-eyebrow">Featured recipe · {featured.place}</p>
 			<h2><a href={"/moth/" + featured.slug + "/"}>{featured.title}</a></h2>
 			<p>{featured.description}</p>
-			<a class="moth-read" href={"/moth/" + featured.slug + "/"}>Read the essay <span class="moth-sr-only">: {featured.title}</span></a>
+			<a class="moth-read" href={"/moth/" + featured.slug + "/"}>Read the story and recipe <span class="moth-sr-only">: {featured.title}</span></a>
 		</div>
 		<div class="moth-feature-art" aria-hidden="true"><span class="moth-orbit"></span><MothMark /><i></i><b></b></div>
 	</article>
 	<section id="essays" class="moth-archive" aria-labelledby="archive-title">
 		<p class="moth-eyebrow">The archive</p>
-		<h2 id="archive-title">Browse essays</h2>
-		<div class="moth-filters" id="moth-filters" role="group" aria-label="Filter essays by topic" hidden>
+		<h2 id="archive-title">Browse recipes</h2>
+		<div class="moth-filters" id="moth-filters" role="group" aria-label="Filter recipes by topic" hidden>
 			<button type="button" data-filter="all" aria-pressed="true">All topics</button>
 			{topics.map((tag) => <button type="button" data-filter={topicSlug(tag)} aria-pressed="false">{tag}</button>)}
 		</div>
@@ -54,7 +54,7 @@ const featured = posts[0];
 			entry.hidden = tag !== "all" && !entry.dataset.topics?.split(" ").includes(tag);
 			if (!entry.hidden) matching++;
 		}
-		if (status) status.textContent = matching + (matching === 1 ? " essay shown" : " essays shown");
+		if (status) status.textContent = matching + (matching === 1 ? " recipe shown" : " recipes shown");
 	}
 
 	function fromUrl() { apply(new URLSearchParams(window.location.search).get("tag") ?? "all"); }
