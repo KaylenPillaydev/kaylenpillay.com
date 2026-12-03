@@ -29,8 +29,6 @@ const profile = {
 
 		<nav class="choice-area" aria-label="Portfolio sections">
 			<article class="choice-card choice-card--author">
-				<span class="creature-node panel-left" data-node="author_left"></span>
-				<span class="creature-node panel-right" data-node="author_right"></span>
 				<a href="/author/">
 					<h2>Author</h2>
 					<ul>
@@ -41,8 +39,6 @@ const profile = {
 			</article>
 
 			<article class="choice-card choice-card--developer">
-				<span class="creature-node panel-left" data-node="dev_left"></span>
-				<span class="creature-node panel-right" data-node="dev_right"></span>
 				<a href="/dev/">
 					<h2>Developer</h2>
 					<ul>
@@ -54,17 +50,4 @@ const profile = {
 			</article>
 		</nav>
 	</main>
-
-	<div class="creature-engine" aria-hidden="true">
-		<div class="creature"></div>
-		<span class="creature-node floor-left" data-node="floor_left"></span>
-		<span class="creature-node floor-author" data-node="floor_author"></span>
-		<span class="creature-node floor-middle" data-node="floor_middle"></span>
-		<span class="creature-node floor-dev" data-node="floor_dev"></span>
-		<span class="creature-node floor-right" data-node="floor_right"></span>
-	</div>
-
-	<script>
-		import "../scripts/creature/home-creature.js";
-	</script>
 </BaseLayout>
