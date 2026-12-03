@@ -1,0 +1,24 @@
+---
+import MothLayout from "../../layouts/MothLayout.astro";
+import { posts, displayDate, readTime, topicSlug } from "../../data/moth-posts";
+
+export function getStaticPaths() {
+	return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+---
+<MothLayout title={post.title + " | Moth’s Blog"} description={post.description}>
+	<article class="moth-article">
+		<header>
+			<a class="moth-back" href="/moth/#essays">All essays</a>
+			<h1>{post.title}</h1>
+			<p class="moth-deck">{post.description}</p>
+			<p class="moth-meta"><span>By Moth</span><time datetime={post.published}>{displayDate(post.published)}</time><span>{readTime(post)} min read</span></p>
+			<ul aria-label="Topics" class="moth-tags">
+				{post.tags.map((tag) => <li><a href={"/moth/?tag=" + topicSlug(tag) + "#essays"}>{tag}</a></li>)}
+			</ul>
+		</header>
+		<div class="moth-prose">{post.paragraphs.map((paragraph) => <p>{paragraph}</p>)}</div>
+	</article>
+</MothLayout>

@@ -217,3 +217,10 @@
 		transition: none;
 	}
 }
+
+.section-site-links {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: .35rem 1.25rem;
+}
