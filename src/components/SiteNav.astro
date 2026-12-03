@@ -1,0 +1,17 @@
+---
+const path = Astro.url.pathname;
+const links = [
+  { href: "/", label: "Home", current: path === "/" },
+  { href: "/author/", label: "Author", current: /^\/author(?:\/|$)/.test(path) },
+  { href: "/dev/", label: "Developer", current: /^\/dev(?:\/|$)/.test(path) },
+  { href: "/moth/", label: "Moth’s Blog", current: /^\/moth(?:\/|$)/.test(path) },
+];
+---
+<header class="site-header">
+  <div class="site-bar">
+    <a class="site-brand" href="/">Kaylen Pillay</a>
+    <nav aria-label="Main navigation">
+      {links.map(({ href, label, current }) => <a href={href} aria-current={current ? "true" : undefined}>{label}</a>)}
+    </nav>
+  </div>
+</header>

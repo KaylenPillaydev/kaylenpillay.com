@@ -1,17 +1,27 @@
 ---
+import "@fontsource-variable/cormorant-garamond";
+import "@fontsource-variable/ibm-plex-sans";
+import "@fontsource-variable/newsreader";
 import "../styles/global.css";
+import "../styles/site.css";
+import SiteNav from "../components/SiteNav.astro";
 
 interface Props {
 	title: string;
 	description?: string;
+	type?: "website" | "article";
+	published?: string;
 }
 
 const {
 	title,
-	description = "Kaylen Pillay — writer, researcher, and software engineer.",
+	description = "Kaylen Pillay’s fiction, the AMMP indoor rover project, and essays by Moth.",
+	type = "website",
+	published,
 } = Astro.props;
+const cleanPath = Astro.url.pathname.replace(/\/?$/, "/");
+const canonical = new URL(cleanPath, Astro.site ?? "https://kaylenpillay.com");
 ---
-
 <!doctype html>
 <html lang="en">
 	<head>
@@ -19,9 +29,18 @@ const {
 		<meta name="description" content={description} />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="canonical" href={canonical.href} />
+		<meta property="og:site_name" content="Kaylen Pillay" />
+		<meta property="og:type" content={type} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical.href} />
+		{published && <meta property="article:published_time" content={published} />}
 		<title>{title}</title>
 	</head>
 	<body>
+		<a class="site-skip" href="#main-content">Skip to content</a>
+		<SiteNav />
 		<slot />
 	</body>
 </html>

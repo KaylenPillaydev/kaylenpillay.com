@@ -1,28 +1,18 @@
 ---
 import SectionLayout from "../layouts/SectionLayout.astro";
-
-const sections = [
-	{
-		title: "Flash Fiction",
-		description: "Brief stories, experiments, and small windows into other worlds.",
-	},
-	{
-		title: "Poetry",
-		description: "Poems exploring memory, place, identity, and the everyday.",
-	},
-	{
-		title: "Novels",
-		description: "Long-form fiction, works in progress, and notes from the journey.",
-	},
-];
 ---
-
 <SectionLayout
-	title="Author"
-	subtitle="Stories, poems, and longer works."
-	theme="author"
-	sections={sections}
-	switchHref="/dev"
-	switchLabel="Switch to Developer"
-	switchTheme="developer"
-/>
+  title="Author"
+  pageTitle="Kaylen Pillay | Novels & Fiction"
+  description="Kaylen Pillay is working on a first-contact novel about the arrival of an unknown object near Venus and what that uncertainty does to people on Earth."
+  theme="author"
+  kicker="Fiction by Kaylen Pillay"
+  subtitle="Novels about what people do when the world they understand stops making sense."
+>
+  <section class="portfolio-panel" aria-labelledby="novel-title">
+    <p class="portfolio-kicker">Novel in progress</p>
+    <h2 id="novel-title">An untitled first-contact novel</h2>
+    <p>An unknown object heads for Venus. People gather to watch the impact, but it never comes. As Earth tries to make sense of what happened, the news begins to change how people see their neighbours and whom they’re willing to trust.</p>
+    <p class="portfolio-note">Currently drafting. No publication date announced.</p>
+  </section>
+</SectionLayout>

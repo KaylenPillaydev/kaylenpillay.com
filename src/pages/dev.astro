@@ -1,28 +1,28 @@
 ---
 import SectionLayout from "../layouts/SectionLayout.astro";
-
-const sections = [
-	{
-		title: "Software",
-		description: "Applications, tools, experiments, and open-source projects.",
-	},
-	{
-		title: "Technical Articles",
-		description: "Practical writing about software engineering and technology.",
-	},
-	{
-		title: "Research Papers",
-		description: "Formal research, technical investigations, and published findings.",
-	},
-];
 ---
-
 <SectionLayout
-	title="Developer"
-	subtitle="Software, technical writing, and research."
-	theme="developer"
-	sections={sections}
-	switchHref="/author"
-	switchLabel="Switch to Author"
-	switchTheme="author"
-/>
+  title="AMMP"
+  pageTitle="AMMP Indoor Rover Project | Kaylen Pillay"
+  description="Follow AMMP, Kaylen Pillay’s open-source indoor rover prototype. Explore its ESP32 motion alarm, TypeScript dashboard, and plans for indoor navigation."
+  theme="developer"
+  kicker="Developer · Autonomous Mapping and Monitoring Platform"
+  subtitle="An open-source indoor rover project, starting with a stationary motion alarm and working toward autonomous navigation."
+>
+  <p class="portfolio-links"><a class="portfolio-link" href="https://github.com/KaylenPillaydev/ammp">View AMMP on GitHub</a></p>
+  <section class="portfolio-panel" aria-labelledby="ammp-update">
+    <p class="portfolio-kicker">Project update</p>
+    <h2 id="ammp-update">Early prototype</h2>
+    <p>The ESP32 firmware detects motion with a PIR sensor, sounds a buzzer, and logs the detection over serial. A separate TypeScript dashboard prototypes the rover’s controls. Its buttons currently update the interface only; they don’t send commands to the hardware.</p>
+    <p class="portfolio-note">The rover is not yet mobile. There’s no public release build.</p>
+  </section>
+  <section class="portfolio-panel" aria-labelledby="ammp-roadmap">
+    <p class="portfolio-kicker">Roadmap</p>
+    <h2 id="ammp-roadmap">What’s next</h2>
+    <ol class="portfolio-roadmap">
+      <li><strong>Stationary guard:</strong> connect the firmware to the dashboard so it can report motion and show an event history.</li>
+      <li><strong>Navigation:</strong> build and test the route-planning software on a grid before installing it on the rover.</li>
+      <li><strong>Mobile modes:</strong> work toward indoor patrol, return-to-base, and mapping.</li>
+    </ol>
+  </section>
+</SectionLayout>

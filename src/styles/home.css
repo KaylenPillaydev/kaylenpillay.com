@@ -1,5 +1,5 @@
 main {
-	min-height: 100vh;
+	min-height: calc(100svh - 3.6rem);
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -87,12 +87,12 @@ main {
 }
 
 .choice-card--author a {
-	font-family: "Cormorant Garamond", serif;
+	font-family: var(--section-author-font);
 	color: #574735;
 }
 
 .choice-card--developer a {
-	font-family: "IBM Plex Sans", sans-serif;
+	font-family: var(--section-developer-font);
 	color: #334148;
 	letter-spacing: 0.04em;
 }
@@ -302,8 +302,8 @@ main {
 .choice-card { min-width: 0; }
 .choice-card a { padding-inline: clamp(1.1rem, 3vw, 2.2rem); }
 .choice-card h2 { font-size: clamp(1.85rem, 3.3vw, 2.5rem); }
-.choice-card--moth { background: #f0e8ec; border: 3px solid #72566a; }
-.choice-card--moth a { font-family: Georgia, serif; color: #50384a; }
+.choice-card--moth { background: #f4ebf1; border: 3px dashed #73546d; border-radius: 1.05rem; }
+.choice-card--moth a { font-family: var(--section-moth-font); color: #50384a; }
 @media (max-width: 720px) {
 	.choice-area { flex-direction: column; align-items: center; }
 	.choice-card, .choice-card a { min-height: 11rem; }

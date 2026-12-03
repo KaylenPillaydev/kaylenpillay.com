@@ -1,0 +1,14 @@
+:root {
+  --section-author-font: "Cormorant Garamond Variable", "Times New Roman", serif;
+  --section-developer-font: "IBM Plex Sans Variable", Arial, Helvetica, sans-serif;
+  --section-moth-font: "Newsreader Variable", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+}
+.site-header { background:#f4f3ef; color:#2c3230; border-bottom:1px solid #d3d0c6; position:relative; z-index:15; }
+.site-bar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.45rem 1.2rem; width:min(68rem,calc(100% - 2rem)); margin-inline:auto; padding-block:.8rem; }
+.site-brand { color:inherit; font:600 1.17rem Georgia,serif; text-decoration:none; }
+.site-bar nav { display:flex; flex-wrap:wrap; gap:.25rem clamp(.7rem,2.2vw,1.35rem); }
+.site-bar nav a { color:inherit; font:600 .9rem/1.5 system-ui,sans-serif; text-decoration:none; padding:.35rem 0; }
+.site-bar a:hover,.site-bar [aria-current] { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.32em; }
+.site-bar a:focus-visible,.site-skip:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.site-skip:not(:focus) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.site-skip:focus { position:absolute; z-index:30; top:.3rem; left:.5rem; background:white; color:#17212c; padding:.65rem 1rem; }

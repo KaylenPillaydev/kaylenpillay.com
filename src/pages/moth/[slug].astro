@@ -8,7 +8,7 @@ export function getStaticPaths() {
 
 const { post } = Astro.props;
 ---
-<MothLayout title={post.title + " | Moth’s Blog"} description={post.description}>
+<MothLayout title={post.title + " | Moth’s Blog"} description={post.description} published={post.published}>
 	<article class="moth-article">
 		<header>
 			<a class="moth-back" href="/moth/#essays">All essays</a>
