@@ -297,13 +297,10 @@ main {
 	}
 }
 
-/* The third destination shares the existing card layout. */
 .choice-area { max-width: 1100px; gap: clamp(1rem, 3vw, 2.4rem); }
 .choice-card { min-width: 0; }
 .choice-card a { padding-inline: clamp(1.1rem, 3vw, 2.2rem); }
 .choice-card h2 { font-size: clamp(1.85rem, 3.3vw, 2.5rem); }
-.choice-card--moth { background: #f4ebf1; border: 3px dashed #73546d; border-radius: 1.05rem; }
-.choice-card--moth a { font-family: var(--section-moth-font); color: #50384a; }
 @media (max-width: 720px) {
 	.choice-area { flex-direction: column; align-items: center; }
 	.choice-card, .choice-card a { min-height: 11rem; }

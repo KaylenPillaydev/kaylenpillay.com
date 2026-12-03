@@ -1,7 +1,6 @@
 :root {
   --section-author-font: "Cormorant Garamond Variable", "Times New Roman", serif;
   --section-developer-font: "IBM Plex Sans Variable", Arial, Helvetica, sans-serif;
-  --section-moth-font: "Newsreader Variable", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
 }
 .site-header { background:#f4f3ef; color:#2c3230; border-bottom:1px solid #d3d0c6; position:relative; z-index:15; }
 .site-bar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.45rem 1.2rem; width:min(68rem,calc(100% - 2rem)); margin-inline:auto; padding-block:.8rem; }
