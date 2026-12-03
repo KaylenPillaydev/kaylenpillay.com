@@ -309,3 +309,34 @@ main {
 	.choice-card, .choice-card a { min-height: 11rem; }
 	.choice-card a { gap: .4rem; }
 }
+
+.intro--profile {
+	display: flex;
+	align-items: center;
+	gap: clamp(1.2rem, 3.7vw, 2.8rem);
+	text-align: left;
+}
+.intro-portrait {
+	display: block;
+	flex: none;
+	width: clamp(7.5rem, 17vw, 10.25rem);
+	height: auto;
+	border-radius: .4rem;
+	border: 1px solid #a59b8c;
+	outline: 1px solid #d4cec2;
+	outline-offset: .27rem;
+}
+.intro-copy h1 {
+	font-size: clamp(2.3rem, 6vw, 3.5rem);
+	line-height: 1.02;
+}
+.intro .intro-bio {
+	max-width: 35ch;
+	margin-top: .75rem;
+	font: 400 1.05rem/1.5 system-ui, sans-serif;
+	letter-spacing: normal;
+}
+@media (max-width: 550px) {
+	.intro--profile { flex-direction: column; text-align: center; }
+	.intro-bio { margin-inline: auto; }
+}
