@@ -2,6 +2,11 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/home.css";
 
+const profileLinks = [
+	{ label: "LinkedIn", href: "https://www.linkedin.com/in/kaylenpillaydev/" },
+	{ label: "GitHub", href: "https://github.com/KaylenPillaydev" },
+];
+
 const profile = {
 	"@context": "https://schema.org",
 	"@type": "ProfilePage",
@@ -10,6 +15,7 @@ const profile = {
 		name: "Kaylen Pillay",
 		url: "https://kaylenpillay.com/",
 		image: "https://kaylenpillay.com/images/kaylen-pillay-portrait.jpg",
+		sameAs: profileLinks.map(({ href }) => href),
 	},
 };
 ---
@@ -24,6 +30,9 @@ const profile = {
 			<div class="intro-copy">
 				<h1>Kaylen Pillay</h1>
 				<p class="intro-bio">I write fiction and design software.</p>
+				<nav class="profile-links" aria-label="Contact and profiles">
+					{profileLinks.map(({ label, href }) => <a href={href}>{label}</a>)}
+				</nav>
 			</div>
 		</header>
 
@@ -51,3 +60,24 @@ const profile = {
 		</nav>
 	</main>
 </BaseLayout>
+
+<style>
+	.profile-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 1.25rem;
+		margin-top: 1rem;
+	}
+	.profile-links a {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 44px;
+		color: inherit;
+		font-weight: 600;
+		text-decoration: underline;
+		text-underline-offset: 0.22em;
+	}
+	@media (max-width: 550px) {
+		.profile-links { justify-content: center; }
+	}
+</style>
